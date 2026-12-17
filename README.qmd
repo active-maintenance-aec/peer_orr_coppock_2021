@@ -47,6 +47,11 @@ table_1 <- read_csv(here::here("maintained", "output", "table_1_computational_re
 spine <- read_csv(here::here("errata_entries.csv"), col_types = cols(.default = col_character()))
 n_errata_word <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
                    "ten")[nrow(spine)]
+# Only the pipeline entries are published numbers that fail to reproduce; the others
+# (a reference-list detail) are errata found by other routes.
+n_numeric <- sum(spine$source == "pipeline")
+n_numeric_word <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+                    "ten")[n_numeric]
 
 # claim_id is NA on no row here, but indexing with a bare logical would return extra NA
 # elements the moment one were, so every lookup goes through an accessor asserting one row.
@@ -78,7 +83,7 @@ show_table <- function(x, caption = NULL) {
 
 A maintained reproduction of every number in Peer, Orr, and Coppock (2021), which proposes "active maintenance" of replication archives and documents the problem with a random sample of `r n_of("n_sampled")` studies from the ISPS Data Archive. The repository fetches the authors' deposited data, redraws the sample from the archive's study list, recomputes Table 1 and every in-text count, and keeps a ground truth that records, claim by claim, whether the published number reproduces.
 
-All but `r nrow(spine)` of the paper's `r sum(gt$claim_type == "pipeline" & !is.na(gt$match_rewrite))` compared numbers reproduce at the precision the page prints. The `r n_errata_word` that do not are filed as errata in `peer_orr_coppock_2021_errata.pdf`, built from `errata.qmd`: a sampling frame described as 94 studies that is 92 in the archived materials, and a percentage in Table 1 printed as 74 that is 73. Neither changes a conclusion.
+All but `r n_numeric` of the paper's `r sum(gt$claim_type == "pipeline" & !is.na(gt$match_rewrite))` compared numbers reproduce at the precision the page prints. The `r n_numeric_word` that do not are filed as errata in `peer_orr_coppock_2021_errata.pdf`, built from `errata.qmd`: a sampling frame described as 94 studies that is 92 in the archived materials, and a percentage in Table 1 printed as 74 that is 73. Neither changes a conclusion.
 
 | | |
 |---|---|
@@ -131,7 +136,7 @@ The sampling script, the one piece of code behind the article's numbers that the
 
 ## Errata
 
-`r str_to_title(n_errata_word)` entries, listed in `peer_orr_coppock_2021_errata.pdf`. The first is a sampling frame of `r value("eval_list_n", "value_paper")` studies, less three books, that the archived materials show to be `r value("eval_list_n")`. The second is a percentage in Table 1 printed one point too high. Neither changes a conclusion.
+`r str_to_title(n_errata_word)` entries, listed in `peer_orr_coppock_2021_errata.pdf`. The first is a sampling frame of `r value("eval_list_n", "value_paper")` studies, less three books, that the archived materials show to be `r value("eval_list_n")`. The second is a percentage in Table 1 printed one point too high. The third is a reference to Gertler and Bullock (2017) that prints a first page in place of a page range. None changes a conclusion.
 
 ```{r}
 #| label: errata-list

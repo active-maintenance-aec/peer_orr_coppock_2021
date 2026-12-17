@@ -1,6 +1,5 @@
 # Maintained reproduction of Peer, Orr, and Coppock (2021)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24289043](https://doi.org/10.5281/zenodo.24289043). This DOI always resolves to the latest release of the maintained version.
 
 - [What this repository is](#what-this-repository-is)
   - [Folder layout](#folder-layout)
@@ -17,6 +16,11 @@
 - [Table 1 verification](#table-1-verification)
 - [Rewrite verification](#rewrite-verification)
 - [R environment](#r-environment)
+
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24289043](https://doi.org/10.5281/zenodo.24289043).
+This DOI always resolves to the latest release of the maintained
+version.
 
 *Drafted by Claude Opus 5 under the supervision of Alex Coppock.*
 
@@ -116,15 +120,18 @@ reconstructed here and is described under the maintained rewrite.
 
 ## Errata
 
-Two entries, listed in `peer_orr_coppock_2021_errata.pdf`. The first is
-a sampling frame of 97 studies, less three books, that the archived
+Three entries, listed in `peer_orr_coppock_2021_errata.pdf`. The first
+is a sampling frame of 97 studies, less three books, that the archived
 materials show to be 92. The second is a percentage in Table 1 printed
-one point too high. Neither changes a conclusion.
+one point too high. The third is a reference to Gertler and Bullock
+(2017) that prints a first page in place of a page range. None changes a
+conclusion.
 
 | entry | class | form | title | location | claim_ids |
 |:---|:---|:---|:---|:---|:---|
 | 1 | quantity | full | The number of studies the sample was drawn from | p. 463, Evaluation | eval_list_n |
 | 2 | float | brief | A percentage printed one point too high in Table 1 | p. 464, Table 1 | table_1_archive_resolvable_errors_pct |
+| 3 | bibliographic | brief | The Gertler and Bullock reference prints a first page in place of a page range | p. 465, References | NA |
 
 ### Findings that are not errata
 
@@ -283,7 +290,7 @@ figure.
     [1] stats     graphics  grDevices utils     datasets  methods   base     
 
     other attached packages:
-     [1] knitr_1.51      here_1.0.2      lubridate_1.9.5 forcats_1.0.1   stringr_1.6.0   dplyr_1.2.1     purrr_1.2.2     readr_2.2.0     tidyr_1.3.2     tibble_3.3.1    ggplot2_4.0.3   tidyverse_2.0.0
+     [1] knitr_1.52      here_1.0.2      lubridate_1.9.5 forcats_1.0.1   stringr_1.6.0   dplyr_1.2.1     purrr_1.2.2     readr_2.2.0     tidyr_1.3.2     tibble_3.3.1    ggplot2_4.0.3   tidyverse_2.0.0
 
     loaded via a namespace (and not attached):
      [1] bit_4.6.0          gtable_0.3.6       jsonlite_2.0.0     crayon_1.5.3       compiler_4.6.1     tidyselect_1.2.1   parallel_4.6.1     scales_1.4.0       yaml_2.3.12        fastmap_1.2.0     
